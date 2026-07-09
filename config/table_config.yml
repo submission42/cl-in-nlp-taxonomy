@@ -1,0 +1,104 @@
+{
+  "site": {
+    "title": "Curriculum Learning Taxonomy for NLP",
+    "subtitle": "Annotated Literature Table",
+    "description": "A sortable, filterable public view over the curriculum learning taxonomy dataset. The site is generated directly from the maintained CSV, including embedded BibTeX for citation rendering."
+  },
+  "filters": {
+    "year": {
+      "label": "Year",
+      "multiple": false
+    },
+    "mode": {
+      "label": "Mode",
+      "multiple": true
+    },
+    "quadrant": {
+      "label": "Quadrant",
+      "multiple": true
+    },
+    "retention": {
+      "label": "Retention Regime",
+      "multiple": false
+    },
+    "selection": {
+      "label": "Selection Monotonicity",
+      "multiple": false
+    },
+    "frontier": {
+      "label": "Frontier Monotonicity",
+      "multiple": false
+    },
+    "exposure": {
+      "label": "Exposure Monotonicity",
+      "multiple": false
+    }
+  },
+  "tabulator_columns": [
+    {
+      "title": "Citation",
+      "field": "citation_html",
+      "formatter": "html",
+      "minWidth": 40
+    },
+    {
+      "title": "Year",
+      "field": "year",
+      "hozAlign": "center",
+      "width": 100
+    },
+    {
+      "title": "Difficulty Evaluation",
+      "columns": [
+        {
+          "title": "Mode",
+          "field": "mode",
+          "minWidth": 130
+        },
+        {
+          "title": "Quadrant",
+          "field": "quadrant",
+          "minWidth": 120
+        },
+        {
+          "title": "Proxy",
+          "field": "proxy",
+          "minWidth": 250
+        }
+      ]
+    },
+    {
+      "title": "CL Scheduler",
+      "columns": [
+        {
+          "title": "Retention",
+          "field": "retention",
+          "minWidth": 140
+        },
+        {
+          "title": "Selection",
+          "field": "selection",
+          "hozAlign": "center",
+          "width": 115
+        },
+        {
+          "title": "Frontier",
+          "field": "frontier",
+          "hozAlign": "center",
+          "width": 115
+        },
+        {
+          "title": "Exposure",
+          "field": "exposure",
+          "hozAlign": "center",
+          "width": 115
+        }
+      ]
+    },
+    {
+      "title": "Task",
+      "field": "task",
+      "minWidth": 210
+    }
+  ]
+}
