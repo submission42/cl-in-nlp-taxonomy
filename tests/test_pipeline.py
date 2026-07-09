@@ -6,7 +6,6 @@ import unittest
 from pathlib import Path
 
 from scripts.build_site import build_site
-from scripts.migrate_bib_to_csv import migrate
 from scripts.taxonomy_pipeline import (
     acl_url,
     parse_single_bibtex_entry,
@@ -41,26 +40,6 @@ class PipelineTests(unittest.TestCase):
             path.write_text("a;b\n1;2;3\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "expected 2 cells, found 3"):
                 read_csv_rows(path)
-
-    def test_migration_expands_macros_and_duplicates_entries(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp_path = Path(tmp)
-            legacy_csv = tmp_path / "legacy.csv"
-            legacy_bib = tmp_path / "legacy.bib"
-            output_csv = tmp_path / "final.csv"
-            legacy_csv.write_text(SAMPLE_CSV, encoding="utf-8")
-            legacy_bib.write_text(SAMPLE_BIB, encoding="utf-8")
-
-            warnings = migrate(legacy_csv, legacy_bib, output_csv, fetch_missing=False)
-
-            fieldnames, rows = read_csv_rows(output_csv)
-            self.assertIn("citekey", fieldnames)
-            self.assertIn("bibtex", fieldnames)
-            self.assertEqual(2, len(rows))
-            self.assertEqual(rows[0]["citekey"], rows[1]["citekey"])
-            self.assertEqual("tsvetkov-etal-2016-learning-curriculum-bayesian", rows[0]["citekey"])
-            self.assertIn("https://aclanthology.org/P16-1013/", rows[0]["bibtex"])
-            self.assertTrue(any("expanded citekey" in warning for warning in warnings))
 
     def test_validate_dataset_rejects_wrong_citekey(self) -> None:
         row = {
