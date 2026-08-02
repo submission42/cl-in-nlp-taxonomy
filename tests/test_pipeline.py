@@ -183,13 +183,19 @@ class PipelineTests(unittest.TestCase):
             build_site(csv_path=csv_path, config_path=config_path, docs_dir=docs_dir)
 
             payload = json.loads((docs_dir / "table-data.json").read_text(encoding="utf-8"))
+            html_output = (docs_dir / "index.html").read_text(encoding="utf-8")
+            js_output = (docs_dir / "assets" / "site.js").read_text(encoding="utf-8")
             self.assertEqual(1, len(payload["rows"]))
             self.assertTrue((docs_dir / "index.html").exists())
             self.assertTrue((docs_dir / "assets" / "site.js").exists())
-            self.assertIn("Download table below as CSV", (docs_dir / "index.html").read_text(encoding="utf-8"))
-            self.assertIn("filtered-taxonomy-table.csv", (docs_dir / "assets" / "site.js").read_text(encoding="utf-8"))
+            self.assertIn("Download table below as CSV", html_output)
+            self.assertIn("Quantitative Overview", html_output)
+            self.assertIn("chart-quadrants-by-retention", html_output)
+            self.assertIn("filtered-taxonomy-table.csv", js_output)
+            self.assertIn("renderCharts(state.rows);", js_output)
+            self.assertIn("chartConfig", js_output)
             self.assertIn('"bibtex"', (docs_dir / "table-data.json").read_text(encoding="utf-8"))
-            self.assertIn('["bibtex", "BibTeX"]', (docs_dir / "assets" / "site.js").read_text(encoding="utf-8"))
+            self.assertIn('["bibtex", "BibTeX"]', js_output)
 
 
 if __name__ == "__main__":
